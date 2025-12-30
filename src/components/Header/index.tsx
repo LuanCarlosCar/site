@@ -6,11 +6,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X } from 'lucide-react'
 
-interface HeaderProps {
-  logoUrl?: string
-}
-
-export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
+export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
