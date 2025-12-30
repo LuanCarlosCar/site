@@ -77,8 +77,8 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
-          {/* Logo */}
-          <div className="flex-shrink-0">
+         
+          <div >
             <Link href="/" className="flex items-center">
               <Image
                 src='/logo.png'
