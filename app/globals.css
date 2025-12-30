@@ -32,3 +32,9 @@ body {
     opacity: 1;
   }
 }
+
+/* Esconder scrollbar */
+.overflow-x-hidden::-webkit-scrollbar,
+.overflow-x-scroll::-webkit-scrollbar {
+  display: none;
+}
