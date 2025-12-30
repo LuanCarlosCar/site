@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X } from 'lucide-react'
 
 interface HeaderProps {
@@ -15,6 +16,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
 
   const servicesItems = [
     { name: 'Planejamento de Produção', href: '/servicos/planejamento-producao' },
@@ -95,14 +97,18 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
           <nav className="hidden lg:flex lg:items-center lg:gap-8">
             <Link
               href="/"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
+              className={`text-base font-medium transition-colors duration-200 hover:text-[#53C3BD] ${
+                pathname === '/' ? 'text-[#53C3BD]' : 'text-gray-700'
+              }`}
             >
-              Home
+              Início
             </Link>
 
             <Link
               href="/quem-somos"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
+              className={`text-base font-medium transition-colors duration-200 hover:text-[#53C3BD] ${
+                pathname === '/quem-somos' ? 'text-[#53C3BD]' : 'text-gray-700'
+              }`}
             >
               Quem somos
             </Link>
@@ -115,7 +121,9 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               onMouseLeave={() => setIsServicesDropdownOpen(false)}
             >
               <button
-                className="flex items-center gap-1 text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD]"
+                className={`flex items-center gap-1 text-base font-medium transition-colors duration-200 hover:text-[#53C3BD] ${
+                  pathname?.startsWith('/servicos') ? 'text-[#53C3BD]' : 'text-gray-700'
+                }`}
                 aria-expanded={isServicesDropdownOpen}
                 aria-haspopup="true"
               >
@@ -129,7 +137,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
 
               {/* Dropdown Menu */}
               {isServicesDropdownOpen && (
-                <div className="absolute left-0 top-full mt-2 w-64 rounded-lg border border-gray-200 bg-white shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="absolute left-0 top-full  w-64 rounded-lg border border-gray-200 bg-white shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="py-2">
                     {servicesItems.map((item) => (
                       <Link
@@ -147,14 +155,18 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
 
             <Link
               href="/cases"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
+              className={`text-base font-medium transition-colors duration-200 hover:text-[#53C3BD] ${
+                pathname === '/cases' ? 'text-[#53C3BD]' : 'text-gray-700'
+              }`}
             >
               Cases
             </Link>
 
             <Link
               href="/contato"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
+              className={`text-base font-medium transition-colors duration-200 hover:text-[#53C3BD] ${
+                pathname === '/contato' ? 'text-[#53C3BD]' : 'text-gray-700'
+              }`}
             >
               Contato
             </Link>
@@ -222,15 +234,19 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
+                className={`rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] ${
+                  pathname === '/' ? 'text-[#53C3BD] bg-gray-100' : 'text-gray-700'
+                }`}
               >
-                Home
+                Início
               </Link>
 
               <Link
                 href="/quem-somos"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
+                className={`rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] ${
+                  pathname === '/quem-somos' ? 'text-[#53C3BD] bg-gray-100' : 'text-gray-700'
+                }`}
               >
                 Quem somos
               </Link>
@@ -239,7 +255,9 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <div>
                 <button
                   onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
-                  className="flex w-full items-center justify-between rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
+                  className={`flex w-full items-center justify-between rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] ${
+                    pathname?.startsWith('/servicos') ? 'text-[#53C3BD] bg-gray-100' : 'text-gray-700'
+                  }`}
                   aria-expanded={isServicesDropdownOpen}
                 >
                   Conheça nossos serviços
@@ -269,7 +287,9 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/cases"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
+                className={`rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] ${
+                  pathname === '/cases' ? 'text-[#53C3BD] bg-gray-100' : 'text-gray-700'
+                }`}
               >
                 Cases
               </Link>
@@ -277,7 +297,9 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/contato"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
+                className={`rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] ${
+                  pathname === '/contato' ? 'text-[#53C3BD] bg-gray-100' : 'text-gray-700'
+                }`}
               >
                 Contato
               </Link>
