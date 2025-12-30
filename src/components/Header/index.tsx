@@ -175,7 +175,9 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
           {/* Desktop CTAs */}
           <div className="hidden lg:flex lg:items-center lg:gap-4">
             <Link
-              href="/login"
+              href="https://portal.gescorpgo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-md border-2 border-[#53C3BD] px-4 py-2 text-sm font-semibold text-[#53C3BD] transition-all duration-200 hover:bg-[#53C3BD] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#53C3BD] focus:ring-offset-2"
             >
               Login
@@ -214,7 +216,9 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
             {/* Mobile CTAs */}
             <div className="mb-6 flex flex-col gap-3">
               <Link
-                href="/login"
+                href="https://portal.gescorpgo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={closeMobileMenu}
                 className="rounded-md border-2 border-[#53C3BD] px-4 py-2.5 text-center text-sm font-semibold text-[#53C3BD] transition-all duration-200 hover:bg-[#53C3BD] hover:text-white"
               >
