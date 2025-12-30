@@ -26,37 +26,37 @@ export default function Main() {
     {
       id: 'planejamento',
       title: 'Planejamento de Produção',
-      icon: <TrendingUp className="w-8 h-8" />,
+      icon: <TrendingUp className="w-6 h-6" />,
       link: '#planejamento'
     },
     {
       id: 'custos',
       title: 'Custos e Suprimentos',
-      icon: <FileText className="w-8 h-8" />,
+      icon: <FileText className="w-6 h-6" />,
       link: '#custos'
     },
     {
       id: 'qualidade',
       title: 'Controle de Qualidade',
-      icon: <Award className="w-8 h-8" />,
+      icon: <Award className="w-6 h-6" />,
       link: '#controle'
     },
     {
       id: 'seguranca',
       title: 'Segurança do Trabalho',
-      icon: <HardHat className="w-8 h-8" />,
+      icon: <HardHat className="w-6 h-6" />,
       link: '#seguranca'
     },
     {
       id: 'meio-ambiente',
       title: 'Meio Ambiente',
-      icon: <Leaf className="w-8 h-8" />,
+      icon: <Leaf className="w-6 h-6" />,
       link: '#meio'
     },
   ]
 
   return (
-    <section className="relative min-h-screen bg-white overflow-hidden">
+    <section className="relative min-h-screen bg-[#E8F7F6] overflow-hidden">
       {/* Container principal */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -85,15 +85,15 @@ export default function Main() {
                 <Link
                   key={service.id}
                   href={service.link}
-                  className="group relative bg-white border-2 border-[#53C3BD] rounded-xl p-6
+                  className="group relative bg-white border-2 border-[#53C3BD] rounded-xl p-4
                            hover:bg-[#53C3BD] transition-all duration-300 cursor-pointer
                            shadow-sm hover:shadow-lg"
                 >
-                  <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="flex flex-col items-center text-center space-y-2">
                     <div className="text-[#53C3BD] group-hover:text-white transition-colors duration-300">
                       {service.icon}
                     </div>
-                    <p className="text-sm lg:text-base font-medium text-gray-800
+                    <p className="text-xs lg:text-sm font-medium text-gray-800
                                 group-hover:text-white transition-colors duration-300">
                       {service.title}
                     </p>
