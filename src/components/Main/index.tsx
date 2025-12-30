@@ -168,7 +168,7 @@ export default function Main() {
   <div className="absolute -right-4 lg:right-0 top-1/2 -translate-y-1/2 z-20
                 flex flex-col gap-3 lg:gap-4">
     <Link
-      href="https://wa.me/5512988910258"
+      href="https://api.whatsapp.com/send/?phone=5512988910258&text=Gostaria+de+saber+mais+sobre+os+servi%C3%A7os+da+GescorpGo...&type=phone_number&app_absent=0"
       target="_blank"
       className="bg-white p-2.5 lg:p-3 rounded-full shadow-lg
                hover:scale-110 transition-transform duration-300
