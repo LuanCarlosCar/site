@@ -103,61 +103,67 @@ export default function Main() {
             </div>
           </div>
 
-          {/* COLUNA DIREITA - Imagem com Overlay Animado */}
-          <div className="relative lg:pl-8">
-            {/* Div de Background Turquesa (ATRÁS) - COM ANIMAÇÃO */}
-            <div
-              className="absolute -right-8 -bottom-8 lg:-right-12 lg:-bottom-12
-                       w-[95%] h-[95%] bg-[#53C3BD] rounded-3xl
-                       animate-[slideInRight_1s_ease-out]"
-            />
+{/* COLUNA DIREITA - Imagem com Overlay Animado */}
+<div className="relative lg:pl-8 max-w-lg mx-auto lg:mx-0">
+  {/* Div de Background Turquesa (ATRÁS) - COM ANIMAÇÃO */}
+  <div
+    className="absolute -right-3 -bottom-3 lg:-right-4 lg:-bottom-4
+             w-full h-full bg-[#53C3BD]
+             rounded-tr-[100px] rounded-bl-[100px]
+             animate-[slideInRight_1s_ease-out]"
+  />
 
-            {/* Container da Imagem (NA FRENTE) */}
-            <div className="relative z-10">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <Image
-                  src="/banner.png"
-                  alt="Gestão de Obras"
-                  width={600}
-                  height={700}
-                  className="w-full h-auto object-cover"
-                  priority
-                />
-              </div>
-            </div>
+  {/* Container da Imagem (NA FRENTE) */}
+  <div className="relative z-10">
+    <div className="relative overflow-hidden shadow-2xl
+                  rounded-tr-[100px] rounded-bl-[100px]
+                  aspect-[3/4] lg:aspect-[4/5]">
+      <Image
+        src="/banner.png"
+        alt="Gestão de Obras"
+        width={480}
+        height={640}
+        className="w-full h-full object-cover"
+        priority
+      />
+    </div>
+  </div>
 
-            {/* Ícones Flutuantes de Redes Sociais */}
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 z-20
-                          flex flex-col gap-4">
-              <Link
-                href="https://wa.me/5512988910258"
-                target="_blank"
-                className="bg-white p-3 rounded-full shadow-lg
-                         hover:scale-110 transition-transform duration-300"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle className="w-6 h-6 text-[#53C3BD]" />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/company/gescorpgo/"
-                target="_blank"
-                className="bg-white p-3 rounded-full shadow-lg
-                         hover:scale-110 transition-transform duration-300"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-6 h-6 text-[#53C3BD]" />
-              </Link>
-              <Link
-                href="https://www.instagram.com/gescorpgo"
-                target="_blank"
-                className="bg-white p-3 rounded-full shadow-lg
-                         hover:scale-110 transition-transform duration-300"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-6 h-6 text-[#53C3BD]" />
-              </Link>
-            </div>
-          </div>
+  {/* Ícones Flutuantes de Redes Sociais */}
+  <div className="absolute -right-4 lg:right-0 top-1/2 -translate-y-1/2 z-20
+                flex flex-col gap-3 lg:gap-4">
+    <Link
+      href="https://wa.me/5512988910258"
+      target="_blank"
+      className="bg-white p-2.5 lg:p-3 rounded-full shadow-lg
+               hover:scale-110 transition-transform duration-300
+               border border-gray-100"
+      aria-label="WhatsApp"
+    >
+      <MessageCircle className="w-5 h-5 lg:w-6 lg:h-6 text-[#53C3BD]" />
+    </Link>
+    <Link
+      href="https://www.linkedin.com/company/gescorpgo/"
+      target="_blank"
+      className="bg-white p-2.5 lg:p-3 rounded-full shadow-lg
+               hover:scale-110 transition-transform duration-300
+               border border-gray-100"
+      aria-label="LinkedIn"
+    >
+      <Linkedin className="w-5 h-5 lg:w-6 lg:h-6 text-[#53C3BD]" />
+    </Link>
+    <Link
+      href="https://www.instagram.com/gescorpgo"
+      target="_blank"
+      className="bg-white p-2.5 lg:p-3 rounded-full shadow-lg
+               hover:scale-110 transition-transform duration-300
+               border border-gray-100"
+      aria-label="Instagram"
+    >
+      <Instagram className="w-5 h-5 lg:w-6 lg:h-6 text-[#53C3BD]" />
+    </Link>
+  </div>
+</div>
         </div>
       </div>
     </section>
