@@ -62,7 +62,7 @@ export default function Main() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* COLUNA ESQUERDA - Conteúdo */}
-          <div className="space-y-8">
+          <div className="space-y-8 order-2 lg:order-1">
             {/* Subtítulo */}
             <p className="text-[#53C3BD] text-sm lg:text-base font-semibold uppercase tracking-wide">
               Plataforma para Gestão de Obras
@@ -80,12 +80,12 @@ export default function Main() {
             </p>
 
             {/* Grid de Cards */}
-            <div className="grid grid-cols-2 gap-4 lg:gap-6 pt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6 pt-4">
               {services.map((service) => (
                 <Link
                   key={service.id}
                   href={service.link}
-                  className="group relative bg-white border-2 border-[#53C3BD] rounded-xl p-4
+                  className="group relative bg-white border-2 border-[#53C3BD] rounded-xl p-3
                            hover:bg-[#53C3BD] transition-all duration-300 cursor-pointer
                            shadow-sm hover:shadow-lg"
                 >
@@ -104,7 +104,7 @@ export default function Main() {
           </div>
 
 {/* COLUNA DIREITA - Imagem com Overlay Animado */}
-<div className="relative lg:pl-8 max-w-lg mx-auto lg:mx-0">
+<div className="relative lg:pl-8 max-w-lg mx-auto lg:mx-0 order-1 lg:order-2">
   {/* Div de Background Turquesa (ATRÁS) - COM ANIMAÇÃO */}
   <div
     className="absolute -right-3 -bottom-3 lg:-right-4 lg:-bottom-4
@@ -117,7 +117,7 @@ export default function Main() {
   <div className="relative z-10">
     <div className="relative overflow-hidden shadow-2xl
                   rounded-tr-[100px] rounded-bl-[100px]
-                  aspect-[3/4] lg:aspect-[4/5]">
+                  aspect-[4/3] lg:aspect-[4/5]">
       <Image
         src="/banner.png"
         alt="Gestão de Obras"
