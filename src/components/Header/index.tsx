@@ -95,14 +95,14 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
           <nav className="hidden lg:flex lg:items-center lg:gap-8">
             <Link
               href="/"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-blue-900 hover:underline hover:underline-offset-4"
+              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
             >
               Home
             </Link>
 
             <Link
               href="/quem-somos"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-blue-900 hover:underline hover:underline-offset-4"
+              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
             >
               Quem somos
             </Link>
@@ -115,7 +115,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               onMouseLeave={() => setIsServicesDropdownOpen(false)}
             >
               <button
-                className="flex items-center gap-1 text-base font-medium text-gray-700 transition-colors duration-200 hover:text-blue-900"
+                className="flex items-center gap-1 text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD]"
                 aria-expanded={isServicesDropdownOpen}
                 aria-haspopup="true"
               >
@@ -135,7 +135,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
                       <Link
                         key={item.href}
                         href={item.href}
-                        className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors duration-150 hover:bg-blue-50 hover:text-blue-900"
+                        className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors duration-150 hover:bg-[#53C3BD]/10 hover:text-[#53C3BD]"
                       >
                         {item.name}
                       </Link>
@@ -147,14 +147,14 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
 
             <Link
               href="/cases"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-blue-900 hover:underline hover:underline-offset-4"
+              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
             >
               Cases
             </Link>
 
             <Link
               href="/contato"
-              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-blue-900 hover:underline hover:underline-offset-4"
+              className="text-base font-medium text-gray-700 transition-colors duration-200 hover:text-[#53C3BD] hover:underline hover:underline-offset-4"
             >
               Contato
             </Link>
@@ -164,13 +164,13 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
           <div className="hidden lg:flex lg:items-center lg:gap-4">
             <Link
               href="/login"
-              className="rounded-md border-2 border-blue-900 px-4 py-2 text-sm font-semibold text-blue-900 transition-all duration-200 hover:bg-blue-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-900 focus:ring-offset-2"
+              className="rounded-md border-2 border-[#53C3BD] px-4 py-2 text-sm font-semibold text-[#53C3BD] transition-all duration-200 hover:bg-[#53C3BD] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#53C3BD] focus:ring-offset-2"
             >
               Login
             </Link>
             <Link
               href="/agendar-reuniao"
-              className="rounded-md bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+              className="rounded-md bg-[#53C3BD] px-6 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#45ABA6] focus:outline-none focus:ring-2 focus:ring-[#53C3BD] focus:ring-offset-2"
             >
               Agende uma Reunião
             </Link>
@@ -179,7 +179,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
           {/* Mobile Menu Button */}
           <button
             onClick={toggleMobileMenu}
-            className="rounded-md p-2 text-gray-700 transition-colors duration-200 hover:bg-gray-100 lg:hidden focus:outline-none focus:ring-2 focus:ring-blue-900"
+            className="rounded-md p-2 text-gray-700 transition-colors duration-200 hover:bg-gray-100 lg:hidden focus:outline-none focus:ring-2 focus:ring-[#53C3BD]"
             aria-label="Abrir menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -204,14 +204,14 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/login"
                 onClick={closeMobileMenu}
-                className="rounded-md border-2 border-blue-900 px-4 py-2.5 text-center text-sm font-semibold text-blue-900 transition-all duration-200 hover:bg-blue-900 hover:text-white"
+                className="rounded-md border-2 border-[#53C3BD] px-4 py-2.5 text-center text-sm font-semibold text-[#53C3BD] transition-all duration-200 hover:bg-[#53C3BD] hover:text-white"
               >
                 Login
               </Link>
               <Link
                 href="/agendar-reuniao"
                 onClick={closeMobileMenu}
-                className="rounded-md bg-orange-500 px-6 py-2.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:bg-orange-600"
+                className="rounded-md bg-[#53C3BD] px-6 py-2.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:bg-[#45ABA6]"
               >
                 Agende uma Reunião
               </Link>
@@ -222,7 +222,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-blue-900"
+                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
               >
                 Home
               </Link>
@@ -230,7 +230,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/quem-somos"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-blue-900"
+                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
               >
                 Quem somos
               </Link>
@@ -239,7 +239,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <div>
                 <button
                   onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
-                  className="flex w-full items-center justify-between rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-blue-900"
+                  className="flex w-full items-center justify-between rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
                   aria-expanded={isServicesDropdownOpen}
                 >
                   Conheça nossos serviços
@@ -251,13 +251,13 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
                 </button>
 
                 {isServicesDropdownOpen && (
-                  <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-blue-900 pl-4 animate-in fade-in slide-in-from-top-1 duration-200">
+                  <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-[#53C3BD] pl-4 animate-in fade-in slide-in-from-top-1 duration-200">
                     {servicesItems.map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={closeMobileMenu}
-                        className="rounded-md px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors duration-150 hover:bg-blue-50 hover:text-blue-900"
+                        className="rounded-md px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors duration-150 hover:bg-[#53C3BD]/10 hover:text-[#53C3BD]"
                       >
                         {item.name}
                       </Link>
@@ -269,7 +269,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/cases"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-blue-900"
+                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
               >
                 Cases
               </Link>
@@ -277,7 +277,7 @@ export default function Header({ logoUrl = '/logo.png' }: HeaderProps) {
               <Link
                 href="/contato"
                 onClick={closeMobileMenu}
-                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-blue-900"
+                className="rounded-md px-4 py-3 text-base font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD]"
               >
                 Contato
               </Link>
