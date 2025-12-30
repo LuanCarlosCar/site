@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -22,6 +22,38 @@ interface ServiceCard {
 }
 
 export default function Main() {
+  const words = ['integração', 'análise de dados', 'mobilidade']
+  const [currentWordIndex, setCurrentWordIndex] = useState(0)
+  const [typedText, setTypedText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const currentWord = words[currentWordIndex]
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        // Digitando
+        if (typedText.length < currentWord.length) {
+          setTypedText(currentWord.slice(0, typedText.length + 1))
+        } else {
+          // Palavra completa, aguardar antes de apagar
+          setTimeout(() => setIsDeleting(true), 1500)
+        }
+      } else {
+        // Apagando
+        if (typedText.length > 0) {
+          setTypedText(typedText.slice(0, -1))
+        } else {
+          // Terminou de apagar, próxima palavra
+          setIsDeleting(false)
+          setCurrentWordIndex((prev) => (prev + 1) % words.length)
+        }
+      }
+    }, isDeleting ? 50 : 100)
+
+    return () => clearTimeout(timeout)
+  }, [typedText, isDeleting, currentWordIndex])
+
   const services: ServiceCard[] = [
     {
       id: 'planejamento',
@@ -71,7 +103,10 @@ export default function Main() {
             {/* Título Principal */}
             <h1 className="text-[2.7rem] font-bold leading-tight text-black">
               Potencialize a<br/> gestão da sua obra<br/> com{' '}
-              <span className="text-[#53C3BD]">integração</span>
+              <span className="text-[#53C3BD]">
+                {typedText}
+                <span className="animate-pulse">|</span>
+              </span>
             </h1>
 
             {/* Pergunta */}
