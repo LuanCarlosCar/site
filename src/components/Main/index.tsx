@@ -91,7 +91,7 @@ export default function Main() {
   ];
 
   return (
-    <section className="relative min-h-screen bg-[#e8f7f6] overflow-hidden">
+    <section className="relative  bg-[#e8f7f6] overflow-hidden">
       {/* Container principal */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12 pt-6 lg:pb-20 lg:pt-6">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">

@@ -72,7 +72,7 @@ export default function ProductionPlanning() {
           description: 'Dashboard automatizado com dados históricos, evolução da obra na linha do tempo, curva S, acompanhamento de datas marco e registro fotográfico.'
         }
       ],
-      image: '/img/planning-mockup-2.png',
+       image: '/img/slide/2.png',
       imageAlt: 'Dashboard de produção'
     },
     {
@@ -94,7 +94,7 @@ export default function ProductionPlanning() {
           description: 'Fluxo de aprovação digital configurado de acordo com os níveis de hierarquia da empresa'
         }
       ],
-      image: '/img/planning-mockup-3.png',
+       image: '/img/slide/3.png',
       imageAlt: 'Diário de obras digital'
     }
   ]
