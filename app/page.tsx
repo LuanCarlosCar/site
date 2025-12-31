@@ -2,6 +2,7 @@ import Header from "@/src/components/Header";
 import Main from "@/src/components/Main";
 import Companies from "@/src/components/Companies";
 import ProductionPlanning from "@/src/components/ProductionPlanning";
+import CostsAndSupplies from "@/src/components/CostsAndSupplies";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Main />
       <Companies />
       <ProductionPlanning />
+      <CostsAndSupplies />
     </>
   );
 }
