@@ -194,9 +194,9 @@ export default function ProductionPlanning() {
                 }}
                 className="absolute inset-0 w-full"
               >
-                <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 xl:gap-16 items-center h-full px-12 md:px-16 lg:px-20">
+                <div className="grid lg:grid-cols-[40%_60%] gap-6 lg:gap-8 items-center h-full px-12 md:px-16 lg:px-20">
                   {/* COLUNA ESQUERDA - Conteúdo */}
-                  <div className="space-y-4 lg:space-y-6">
+                  <div className="space-y-4 lg:space-y-6 order-2 lg:order-1">
                     {/* Categoria com Ícone */}
                     <div className="flex items-center gap-2">
                       <TrendingUp className="w-5 h-5 text-[#53C3BD]" />
@@ -263,8 +263,8 @@ export default function ProductionPlanning() {
                   </div>
 
                   {/* COLUNA DIREITA - Imagem Mockup */}
-                  <div className="relative h-full flex items-center justify-center">
-                    <div className="relative w-full max-w-2xl">
+                  <div className="relative h-full flex items-center justify-center order-1 lg:order-2">
+                    <div className="relative w-full">
                       {/* Background decorativo */}
                       <div className="absolute -inset-4 bg-gradient-to-br from-[#53C3BD]/20 to-transparent rounded-3xl blur-2xl" />
 
@@ -273,8 +273,8 @@ export default function ProductionPlanning() {
                         <Image
                           src={slides[currentSlide].image}
                           alt={slides[currentSlide].imageAlt}
-                          width={800}
-                          height={600}
+                          width={1800}
+                          height={1350}
                           className="w-full h-auto drop-shadow-2xl"
                           priority={currentSlide === 0}
                         />

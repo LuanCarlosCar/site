@@ -93,7 +93,7 @@ export default function Main() {
   return (
     <section className="relative min-h-screen bg-[#e8f7f6] overflow-hidden">
       {/* Container principal */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-20">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12 pt-6 lg:pb-20 lg:pt-6">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* COLUNA ESQUERDA - Conteúdo */}
           <div className="space-y-8 order-2 lg:order-1">
