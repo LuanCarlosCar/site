@@ -137,14 +137,14 @@ export default function ProductionPlanning() {
   }
 
   return (
-    <section id="planejamento" className="relative py-12 lg:py-20 bg-white overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="planejamento" className="relative pb-12 lg:pb-20 bg-white overflow-hidden ">
+      <div className="w-full px-6 lg:px-8">
 
         <div className="relative">
           {/* Setas de Navegação - Desktop */}
           <button
             onClick={() => paginate(-1)}
-            className="absolute -left-4 lg:-left-20 top-1/2 -translate-y-1/2 z-30
+            className="absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-30
                      bg-white hover:bg-[#53C3BD] text-[#53C3BD] hover:text-white
                      p-3 lg:p-4 rounded-full shadow-xl
                      transition-all duration-300
@@ -156,7 +156,7 @@ export default function ProductionPlanning() {
 
           <button
             onClick={() => paginate(1)}
-            className="absolute -right-4 lg:-right-20 top-1/2 -translate-y-1/2 z-30
+            className="absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-30
                      bg-white hover:bg-[#53C3BD] text-[#53C3BD] hover:text-white
                      p-3 lg:p-4 rounded-full shadow-xl
                      transition-all duration-300
@@ -194,7 +194,7 @@ export default function ProductionPlanning() {
                 }}
                 className="absolute inset-0 w-full"
               >
-                <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 xl:gap-16 items-center h-full">
+                <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 xl:gap-16 items-center h-full px-12 md:px-16 lg:px-20">
                   {/* COLUNA ESQUERDA - Conteúdo */}
                   <div className="space-y-4 lg:space-y-6">
                     {/* Categoria com Ícone */}
