@@ -153,10 +153,10 @@ export default function Companies() {
           </button>
 
           {/* Gradientes laterais (efeito fade) */}
-          <div className="absolute left-12 top-0 bottom-0 w-16 lg:w-24
+          <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-32
                         bg-gradient-to-r from-white to-transparent
                         pointer-events-none z-[5]" />
-          <div className="absolute right-12 top-0 bottom-0 w-16 lg:w-24
+          <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-32
                         bg-gradient-to-l from-white to-transparent
                         pointer-events-none z-[5]" />
         </div>
