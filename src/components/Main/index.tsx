@@ -154,7 +154,7 @@ export default function Main() {
             />
 
             {/* Container da Imagem (NA FRENTE) */}
-            <div className="relative z-10">
+            <div className="relative z-10 animate-[slideInRight_1s_ease-out]">
               <div
                 className="relative overflow-hidden shadow-2xl
                   rounded-tr-[100px] rounded-bl-[100px]
@@ -174,7 +174,8 @@ export default function Main() {
             {/* Ícones Flutuantes de Redes Sociais */}
             <div
               className="absolute -right-4 lg:right-0 top-1/2 -translate-y-1/2 z-20
-                flex flex-col gap-3 lg:gap-4"
+                flex flex-col gap-3 lg:gap-4
+                opacity-0 animate-[fadeIn_0.5s_ease-out_1s_forwards]"
             >
               <Link
                 href="https://api.whatsapp.com/send/?phone=5512988910258&text=Gostaria+de+saber+mais+sobre+os+servi%C3%A7os+da+GescorpGo...&type=phone_number&app_absent=0"

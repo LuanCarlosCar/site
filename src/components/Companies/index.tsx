@@ -57,6 +57,9 @@ export default function Companies() {
     const scrollContainer = scrollRef.current
     if (!scrollContainer) return
 
+    // Pausar auto-scroll
+    setIsPaused(true)
+
     const scrollAmount = 300
     const newPosition =
       direction === 'left'
@@ -67,6 +70,11 @@ export default function Companies() {
       left: newPosition,
       behavior: 'smooth'
     })
+
+    // Retomar auto-scroll após 3 segundos
+    setTimeout(() => {
+      setIsPaused(false)
+    }, 3000)
   }
 
   return (
@@ -84,12 +92,12 @@ export default function Companies() {
           {/* Seta Esquerda */}
           <button
             onClick={() => handleScroll('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20
                      bg-white hover:bg-[#53C3BD] text-[#53C3BD] hover:text-white
                      p-2 lg:p-3 rounded-full shadow-lg
                      transition-all duration-300
                      flex items-center justify-center
-                     -ml-2 lg:-ml-6"
+                     ml-2 lg:ml-0"
             aria-label="Anterior"
           >
             <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6" />
@@ -133,22 +141,22 @@ export default function Companies() {
           {/* Seta Direita */}
           <button
             onClick={() => handleScroll('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20
                      bg-white hover:bg-[#53C3BD] text-[#53C3BD] hover:text-white
                      p-2 lg:p-3 rounded-full shadow-lg
                      transition-all duration-300
                      flex items-center justify-center
-                     -mr-2 lg:-mr-6"
+                     mr-2 lg:mr-0"
             aria-label="Próximo"
           >
             <ChevronRight className="w-5 h-5 lg:w-6 lg:h-6" />
           </button>
 
           {/* Gradientes laterais (efeito fade) */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 lg:w-32
+          <div className="absolute left-12 top-0 bottom-0 w-16 lg:w-24
                         bg-gradient-to-r from-white to-transparent
                         pointer-events-none z-[5]" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 lg:w-32
+          <div className="absolute right-12 top-0 bottom-0 w-16 lg:w-24
                         bg-gradient-to-l from-white to-transparent
                         pointer-events-none z-[5]" />
         </div>
