@@ -167,7 +167,7 @@ export default function ProductionPlanning() {
           </button>
 
           {/* Carousel Container */}
-          <div className="relative min-h-[600px] lg:min-h-[700px]">
+          <div className="relative min-h-[850px] md:min-h-[650px] lg:min-h-[700px] pb-8">
             <AnimatePresence initial={false} custom={direction}>
               <motion.div
                 key={currentSlide}
@@ -287,7 +287,7 @@ export default function ProductionPlanning() {
           </div>
 
           {/* Dots Indicator */}
-          <div className="flex justify-center gap-3 mt-8 lg:mt-12">
+          <div className="flex justify-center gap-3 mt-8 md:mt-10 lg:mt-12">
             {slides.map((_, index) => (
               <button
                 key={index}
