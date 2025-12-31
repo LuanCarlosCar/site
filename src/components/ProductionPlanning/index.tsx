@@ -141,14 +141,14 @@ export default function ProductionPlanning() {
       <div className="w-full px-6 lg:px-8">
 
         <div className="relative">
-          {/* Setas de Navegação - Desktop */}
+          {/* Setas de Navegação */}
           <button
             onClick={() => paginate(-1)}
-            className="absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-30
+            className="absolute -left-1 lg:left-4 top-1/2 -translate-y-1/2 z-30
                      bg-white hover:bg-[#53C3BD] text-[#53C3BD] hover:text-white
                      p-3 lg:p-4 rounded-full shadow-xl
                      transition-all duration-300
-                     hidden md:flex items-center justify-center"
+                     flex items-center justify-center"
             aria-label="Slide anterior"
           >
             <ChevronLeft className="w-6 h-6 lg:w-7 lg:h-7" />
@@ -156,11 +156,11 @@ export default function ProductionPlanning() {
 
           <button
             onClick={() => paginate(1)}
-            className="absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-30
+            className="absolute -right-1 lg:right-4 top-1/2 -translate-y-1/2 z-30
                      bg-white hover:bg-[#53C3BD] text-[#53C3BD] hover:text-white
                      p-3 lg:p-4 rounded-full shadow-xl
                      transition-all duration-300
-                     hidden md:flex items-center justify-center"
+                     flex items-center justify-center"
             aria-label="Próximo slide"
           >
             <ChevronRight className="w-6 h-6 lg:w-7 lg:h-7" />
@@ -273,9 +273,9 @@ export default function ProductionPlanning() {
                         <Image
                           src={slides[currentSlide].image}
                           alt={slides[currentSlide].imageAlt}
-                          width={1800}
-                          height={1350}
-                          className="w-full h-auto drop-shadow-2xl"
+                          width={2160}
+                          height={1620}
+                          className="w-full h-auto drop-shadow-2xl scale-120"
                           priority={currentSlide === 0}
                         />
                       </div>
