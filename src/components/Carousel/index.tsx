@@ -143,8 +143,8 @@ export default function Carousel({
                 animate="center"
                 exit="exit"
                 transition={{
-                  x: { type: "spring", stiffness: 400, damping: 35 },
-                  opacity: { duration: 0 }
+                  x: { type: "tween", duration: 0.4, ease: "easeInOut" },
+                  opacity: { duration: 0.2 }
                 }}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
@@ -158,7 +158,7 @@ export default function Carousel({
                     paginate(-1)
                   }
                 }}
-                className="w-full"
+                className="absolute w-full top-0 left-0"
               >
                 <div className={`grid ${reverseLayout ? 'lg:grid-cols-[60%_40%]' : 'lg:grid-cols-[40%_60%]'} gap-6 lg:gap-8 items-center h-full px-12 md:px-16 lg:px-20`}>
                   {/* Conteúdo */}
