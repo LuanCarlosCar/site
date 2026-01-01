@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body
         className={`${montserrat.className} font-sans antialiased`}
       >
+        <Toaster position="top-right" richColors />
         {children}
       </body>
     </html>
