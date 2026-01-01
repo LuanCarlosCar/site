@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import AnimatedCounter from './AnimatedCounter'
+import AnimatedCounter from '../AnimatedCounter'
 
 interface Stat {
   value: number
@@ -18,7 +18,7 @@ interface StatsContentProps {
 export default function StatsContent({ title, description, stats }: StatsContentProps) {
   return (
     <motion.div
-      className="space-y-8 order-1 lg:order-2"
+      className="space-y-8 order-2 lg:order-2"
       initial={{ opacity: 0, x: 50 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-100px' }}

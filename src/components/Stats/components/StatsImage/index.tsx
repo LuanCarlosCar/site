@@ -2,18 +2,18 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import DecorativeFrame from './DecorativeFrame'
+import DecorativeFrame from '../DecorativeFrame'
 
 export default function StatsImage() {
   return (
     <motion.div
-      className="relative order-2 lg:order-1"
+      className="relative order-1 lg:order-1"
       initial={{ opacity: 0, x: -50 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.6 }}
     >
-      <div className="relative max-w-2xl mx-auto lg:mx-0">
+      <div className="relative mx-auto lg:mx-0">
         {/* Molduras decorativas */}
         <DecorativeFrame position="top" />
         <DecorativeFrame position="bottom" />
