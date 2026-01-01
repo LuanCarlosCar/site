@@ -133,7 +133,7 @@ export default function Carousel({
           </button>
 
           {/* Carousel Container */}
-          <div className="relative min-h-[850px] md:min-h-[650px] lg:min-h-[700px] pb-8">
+          <div className="relative min-h-[850px] md:min-h-[650px] lg:min-h-[700px]">
             <AnimatePresence initial={false} custom={direction}>
               <motion.div
                 key={currentSlide}
@@ -158,7 +158,7 @@ export default function Carousel({
                     paginate(-1)
                   }
                 }}
-                className="absolute inset-0 w-full"
+                className="w-full"
               >
                 <div className={`grid ${reverseLayout ? 'lg:grid-cols-[60%_40%]' : 'lg:grid-cols-[40%_60%]'} gap-6 lg:gap-8 items-center h-full px-12 md:px-16 lg:px-20`}>
                   {/* Conteúdo */}
