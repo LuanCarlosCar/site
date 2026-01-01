@@ -179,7 +179,9 @@ export default function Header() {
               Login
             </Link>
             <Link
-              href="/agendar-reuniao"
+              href="https://calendly.com/comercial-gescorpgo"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-md bg-[#53C3BD] px-6 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#45ABA6] focus:outline-none focus:ring-2 focus:ring-[#53C3BD] focus:ring-offset-2"
             >
               Agende uma Reunião
@@ -221,7 +223,9 @@ export default function Header() {
                 Login
               </Link>
               <Link
-                href="/agendar-reuniao"
+                href="https://calendly.com/comercial-gescorpgo"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={closeMobileMenu}
                 className="rounded-md bg-[#53C3BD] px-6 py-2.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:bg-[#45ABA6]"
               >
