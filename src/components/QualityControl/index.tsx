@@ -145,6 +145,5 @@ const slides: SlideContent[] =  [
       
     />
 
-
   )
 }
