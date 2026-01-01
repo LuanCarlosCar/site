@@ -37,8 +37,33 @@ export default function Contact() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<FormData>();
+
+  const formatPhoneNumber = (value: string) => {
+    // Remove tudo que não é número
+    const numbers = value.replace(/\D/g, "");
+
+    // Formata de acordo com o tamanho
+    if (numbers.length <= 10) {
+      // Formato: (12) 3456-7890
+      return numbers
+        .replace(/^(\d{2})(\d)/, "($1) $2")
+        .replace(/(\d{4})(\d)/, "$1-$2");
+    } else {
+      // Formato: (12) 98765-4321
+      return numbers
+        .replace(/^(\d{2})(\d)/, "($1) $2")
+        .replace(/(\d{5})(\d)/, "$1-$2")
+        .slice(0, 15); // Limita a 15 caracteres: (12) 98765-4321
+    }
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatPhoneNumber(e.target.value);
+    setValue("phone", formatted);
+  };
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
@@ -196,12 +221,12 @@ export default function Contact() {
               onSubmit={handleSubmit(onSubmit)}
               className="bg-[#53C3BD] p-6 lg:p-6 rounded-2xl shadow-xl"
             >
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {/* Nome */}
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium text-white mb-2"
+                    className="block text-sm font-medium text-white mb-1.5"
                   >
                     Nome completo *
                   </label>
@@ -215,7 +240,7 @@ export default function Contact() {
                         message: "Nome deve ter no mínimo 3 caracteres",
                       },
                     })}
-                    className={`w-full px-4 py-3 rounded-lg bg-white border-2
+                    className={`w-full px-4 py-2.5 rounded-lg bg-white border-2
                       ${errors.name ? "border-red-500" : "border-white"}
                       focus:border-[#42a39d] focus:outline-none
                       text-gray-900 placeholder-gray-400
@@ -233,7 +258,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-white mb-2"
+                    className="block text-sm font-medium text-white mb-1.5"
                   >
                     E-mail *
                   </label>
@@ -247,7 +272,7 @@ export default function Contact() {
                         message: "E-mail inválido",
                       },
                     })}
-                    className={`w-full px-4 py-3 rounded-lg bg-white border-2
+                    className={`w-full px-4 py-2.5 rounded-lg bg-white border-2
                       ${errors.email ? "border-red-500" : "border-white"}
                       focus:border-[#42a39d] focus:outline-none
                       text-gray-900 placeholder-gray-400
@@ -266,7 +291,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-sm font-medium text-white mb-2"
+                      className="block text-sm font-medium text-white mb-1.5"
                     >
                       Telefone *
                     </label>
@@ -279,8 +304,9 @@ export default function Contact() {
                           value: /^[0-9()\s-]+$/,
                           message: "Telefone inválido",
                         },
+                        onChange: handlePhoneChange,
                       })}
-                      className={`w-full px-4 py-3 rounded-lg bg-white border-2
+                      className={`w-full px-4 py-2.5 rounded-lg bg-white border-2
                         ${errors.phone ? "border-red-500" : "border-white"}
                         focus:border-[#42a39d] focus:outline-none
                         text-gray-900 placeholder-gray-400
@@ -297,7 +323,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="company"
-                      className="block text-sm font-medium text-white mb-2"
+                      className="block text-sm font-medium text-white mb-1.5"
                     >
                       Empresa
                     </label>
@@ -305,7 +331,7 @@ export default function Contact() {
                       id="company"
                       type="text"
                       {...register("company")}
-                      className="w-full px-4 py-3 rounded-lg bg-white border-2 border-white
+                      className="w-full px-4 py-2.5 rounded-lg bg-white border-2 border-white
                         focus:border-[#42a39d] focus:outline-none
                         text-gray-900 placeholder-gray-400
                         transition-colors duration-200"
@@ -316,10 +342,10 @@ export default function Contact() {
 
                 {/* Áreas de Interesse */}
                 <div>
-                  <label className="block text-sm font-medium text-white mb-3">
+                  <label className="block text-sm font-medium text-white mb-2">
                     Áreas de interesse
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {areas.map((area) => (
                       <label
                         key={area}
@@ -345,13 +371,13 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-white mb-2"
+                    className="block text-sm font-medium text-white mb-1.5"
                   >
                     Mensagem *
                   </label>
                   <textarea
                     id="message"
-                    rows={4}
+                    rows={3}
                     {...register("message", {
                       required: "Mensagem é obrigatória",
                       minLength: {
@@ -359,7 +385,7 @@ export default function Contact() {
                         message: "Mensagem deve ter no mínimo 10 caracteres",
                       },
                     })}
-                    className={`w-full px-4 py-3 rounded-lg bg-white border-2
+                    className={`w-full px-4 py-2.5 rounded-lg bg-white border-2
                       ${errors.message ? "border-red-500" : "border-white"}
                       focus:border-[#42a39d] focus:outline-none
                       text-gray-900 placeholder-gray-400
@@ -379,12 +405,12 @@ export default function Contact() {
                   disabled={isSubmitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-black text-white py-4 px-6 rounded-lg
+                  className="w-full bg-black text-white py-3 px-6 rounded-lg
                     font-semibold text-base
                     hover:bg-[#42a39d] transition-colors duration-300
                     disabled:opacity-50 disabled:cursor-not-allowed
                     flex items-center justify-center gap-2
-                    shadow-lg hover:shadow-xl"
+                    shadow-lg hover:shadow-xl cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -399,7 +425,7 @@ export default function Contact() {
                   )}
                 </motion.button>
 
-                <p className="text-xs text-white text-center mt-4">
+                <p className="text-xs text-white text-center mt-3">
                   Seus dados estão protegidos e não serão compartilhados.
                 </p>
               </div>
