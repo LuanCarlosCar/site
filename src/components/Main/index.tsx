@@ -62,31 +62,31 @@ export default function Main() {
       id: "planejamento",
       title: "Planejamento de Produção",
       icon: <TrendingUp className="w-6 h-6" />,
-      link: "#planejamento",
+      link: "/#planejamento",
     },
     {
       id: "custos",
       title: "Custos e Suprimentos",
       icon: <FileText className="w-6 h-6" />,
-      link: "#custos",
+      link: "/#custos",
     },
     {
       id: "qualidade",
       title: "Controle de Qualidade",
       icon: <Award className="w-6 h-6" />,
-      link: "#controle",
+      link: "/#controle",
     },
     {
       id: "seguranca",
       title: "Segurança do Trabalho",
       icon: <HardHat className="w-6 h-6" />,
-      link: "#seguranca",
+      link: "/#seguranca",
     },
     {
       id: "meio-ambiente",
       title: "Meio Ambiente",
       icon: <Leaf className="w-6 h-6" />,
-      link: "#meio",
+      link: "/#meio",
     },
   ];
 

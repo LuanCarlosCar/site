@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Scroll suave para navegação por âncoras */
+html {
+  scroll-behavior: smooth;
+  /* Compensa a altura do header fixo (h-16 = 64px / h-20 lg = 80px) */
+  scroll-padding-top: 80px;
+}
 
 @keyframes slideInRight {
   from {

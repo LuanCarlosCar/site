@@ -11,8 +11,8 @@ export default function Footer() {
     { name: 'Início', href: '/' },
     { name: 'Quem somos', href: '/quem-somos' },
     { name: 'Cases', href: '/cases' },
-    { name: 'Conheça nossos serviços', href: '/#servicos' },
-    { name: 'Contato', href: '/contato' },
+    { name: 'Conheça nossos serviços', href: '/' },
+    { name: 'Contato', href: '/#contato' },
   ]
 
   const socialLinks = [

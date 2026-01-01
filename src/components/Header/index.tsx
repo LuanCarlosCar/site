@@ -15,11 +15,11 @@ export default function Header() {
   const pathname = usePathname()
 
   const servicesItems = [
-    { name: 'Planejamento de Produção', href: '/servicos/planejamento-producao' },
-    { name: 'Custos e Suprimentos', href: '/servicos/custos-suprimentos' },
-    { name: 'Controle de Qualidade', href: '/servicos/controle-qualidade' },
-    { name: 'Segurança do Trabalho', href: '/servicos/seguranca-trabalho' },
-    { name: 'Meio Ambiente', href: '/servicos/meio-ambiente' },
+    { name: 'Planejamento de Produção', href: '/#planejamento' },
+    { name: 'Custos e Suprimentos', href: '/#custos' },
+    { name: 'Controle de Qualidade', href: '/#controle' },
+    { name: 'Segurança do Trabalho', href: '/#seguranca' },
+    { name: 'Meio Ambiente', href: '/#meio' },
   ]
 
   // Detectar scroll para adicionar sombra
@@ -159,9 +159,9 @@ export default function Header() {
             </Link>
 
             <Link
-              href="/contato"
+              href="/#contato"
               className={`text-base font-medium transition-colors duration-200 hover:text-[#53C3BD] ${
-                pathname === '/contato' ? 'text-[#53C3BD]' : 'text-gray-700'
+                pathname === '/#contato' ? 'text-[#53C3BD]' : 'text-gray-700'
               }`}
             >
               Contato
@@ -295,10 +295,9 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/contato"
+                href="/#contato"
                 onClick={closeMobileMenu}
-                className={`rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] ${
-                  pathname === '/contato' ? 'text-[#53C3BD] bg-gray-100' : 'text-gray-700'
+                className={`rounded-md px-4 py-3 text-base font-medium transition-colors duration-200 hover:bg-gray-100 hover:text-[#53C3BD] text-gray-700'
                 }`}
               >
                 Contato

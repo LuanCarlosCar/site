@@ -90,7 +90,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative bg-[#e8f7f6] py-12 overflow-hidden">
+    <section id="contato" className="relative bg-[#e8f7f6] py-12 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
 
