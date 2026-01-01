@@ -4,11 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Header from '@/src/components/Header'
 import Footer from "@/src/components/Footer";
-import { Target, Eye, Maximize2, X } from 'lucide-react'
+import { Target, Eye, Maximize2, X, RotateCw } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
 export default function QuemSomosPage() {
   const [isImageExpanded, setIsImageExpanded] = useState(false)
+  const [showRotateHint, setShowRotateHint] = useState(false)
 
   // Fechar modal com tecla ESC e bloquear scroll
   useEffect(() => {
@@ -24,6 +25,29 @@ export default function QuemSomosPage() {
     return () => {
       window.removeEventListener('keydown', handleEsc)
       document.body.style.overflow = 'unset'
+    }
+  }, [isImageExpanded])
+
+  // Detectar orientação do dispositivo quando imagem expandida
+  useEffect(() => {
+    const checkOrientation = () => {
+      if (!isImageExpanded) {
+        setShowRotateHint(false)
+        return
+      }
+
+      const isMobile = window.innerWidth < 768
+      const isPortrait = window.innerHeight > window.innerWidth
+      setShowRotateHint(isMobile && isPortrait)
+    }
+
+    checkOrientation()
+    window.addEventListener('resize', checkOrientation)
+    window.addEventListener('orientationchange', checkOrientation)
+
+    return () => {
+      window.removeEventListener('resize', checkOrientation)
+      window.removeEventListener('orientationchange', checkOrientation)
     }
   }, [isImageExpanded])
   const content = {
@@ -204,6 +228,53 @@ export default function QuemSomosPage() {
 
       <Footer />
 
+      {/* Indicador de Rotação - Mobile Portrait */}
+      <AnimatePresence>
+        {showRotateHint && (
+          <motion.div
+            className="fixed bottom-6 left-6 z-[60] bg-[#53C3BD] text-white rounded-2xl
+                     shadow-2xl px-4 py-3 flex items-center gap-3 max-w-[280px]"
+            initial={{ opacity: 0, x: -100, scale: 0.8 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -100, scale: 0.8 }}
+            transition={{ duration: 0.5, type: 'spring' }}
+          >
+            {/* Ícone animado */}
+            <motion.div
+              animate={{
+                rotate: [0, -20, 20, -20, 0],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                repeatDelay: 1
+              }}
+            >
+              <RotateCw className="w-6 h-6 flex-shrink-0" />
+            </motion.div>
+
+            {/* Texto */}
+            <div className="text-sm font-medium leading-tight">
+              <p className="font-bold">Gire o celular!</p>
+              <p className="text-xs opacity-90">Visualize melhor a timeline</p>
+            </div>
+
+            {/* Pulso decorativo */}
+            <motion.div
+              className="absolute inset-0 bg-[#53C3BD] rounded-2xl -z-10"
+              animate={{
+                scale: [1, 1.1, 1],
+                opacity: [0.5, 0, 0.5]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+              }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Modal de Imagem Expandida */}
       <AnimatePresence>
         {isImageExpanded && (
@@ -233,7 +304,7 @@ export default function QuemSomosPage() {
 
             {/* Imagem expandida */}
             <motion.div
-              className="relative max-w-7xl w-full max-h-[90vh] overflow-auto"
+              className="relative w-[95vw] max-h-[90vh] overflow-auto rounded-lg"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
@@ -243,9 +314,10 @@ export default function QuemSomosPage() {
               <Image
                 src="/img/time-line.jpg"
                 alt="Trajetória da GescorpGo - Linha do tempo (expandida)"
-                width={1400}
-                height={600}
+                width={2800}
+                height={1200}
                 className="w-full h-auto rounded-lg shadow-2xl"
+                quality={100}
                 priority
               />
             </motion.div>
