@@ -5,6 +5,7 @@ import ProductionPlanning from "@/src/components/ProductionPlanning";
 import CostsAndSupplies from "@/src/components/CostsAndSupplies";
 import QualityControl from "@/src/components/QualityControl";
 import WorkSafety from "@/src/components/WorkSafety";
+import Environment from "@/src/components/Environment";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <CostsAndSupplies />
       <QualityControl />
       <WorkSafety />
+      <Environment />
     </>
   );
 }
