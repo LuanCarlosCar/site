@@ -243,7 +243,7 @@ export default function Carousel({
                           alt={slides[currentSlide].imageAlt}
                           width={2160}
                           height={1620}
-                          className="w-full h-auto drop-shadow-2xl scale-120"
+                          className="w-full h-auto drop-shadow-2xl scale-100"
                           priority={currentSlide === 0}
                         />
                       </div>

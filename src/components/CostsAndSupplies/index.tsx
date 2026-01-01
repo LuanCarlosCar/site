@@ -21,7 +21,7 @@ const slides: SlideContent[] = [
         description: 'Rastreabilidade dos tipos de desvios financeiros e análise do orçamento original x orçamento tendência'
       }
     ],
-    image: '/img/slide/custos-1.png',
+    image: '/img/slide/4.png',
     imageAlt: 'Dashboard de desvios financeiros'
   },
   {
@@ -43,7 +43,7 @@ const slides: SlideContent[] = [
         description: 'Comunicação mais assertiva entre o setor de Suprimentos e a Obra'
       }
     ],
-    image: '/img/slide/custos-2.png',
+    image: '/img/slide/5.png',
     imageAlt: 'Sistema de requisições e cotações'
   },
   {
@@ -65,7 +65,7 @@ const slides: SlideContent[] = [
         description: 'Elimine arquivos auxiliares em Excel, centralizando a gestão das cotações de todas as obras na plataforma'
       }
     ],
-    image: '/img/slide/custos-3.png',
+   image: '/img/slide/6.png',
     imageAlt: 'Plano de aquisição integrado'
   },
   {
@@ -87,7 +87,7 @@ const slides: SlideContent[] = [
         description: 'Criação de boletins de medição para consumir saldo de contratos e criação de baixa para recebimento de pedidos'
       }
     ],
-    image: '/img/slide/custos-4.png',
+image: '/img/slide/7.png',
     imageAlt: 'Gestão de contratos e pedidos'
   },
   {
@@ -109,7 +109,7 @@ const slides: SlideContent[] = [
         description: 'Medição dos fornecedores lastreadas pelas inspeções de serviço, com relatório de extrato do boletim e fichas relacionadas'
       }
     ],
-    image: '/img/slide/custos-5.png',
+    image: '/img/slide/8.png',
     imageAlt: 'Boletim de medição de fornecedores'
   }
 ]
