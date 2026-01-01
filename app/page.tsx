@@ -8,6 +8,7 @@ import WorkSafety from "@/src/components/WorkSafety";
 import Environment from "@/src/components/Environment";
 import Stats from "@/src/components/Stats";
 import Contact from "@/src/components/Contact";
+import Footer from "@/src/components/Footer";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <Environment />
       <Stats />
       <Contact />
+      <Footer />
     </>
   );
 }
