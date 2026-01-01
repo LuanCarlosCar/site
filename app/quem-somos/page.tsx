@@ -1,12 +1,31 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Header from '@/src/components/Header'
 import Footer from "@/src/components/Footer";
-import { Target, Eye } from 'lucide-react'
+import { Target, Eye, Maximize2, X } from 'lucide-react'
+import { useState, useEffect } from 'react'
 
 export default function QuemSomosPage() {
+  const [isImageExpanded, setIsImageExpanded] = useState(false)
+
+  // Fechar modal com tecla ESC e bloquear scroll
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsImageExpanded(false)
+    }
+
+    if (isImageExpanded) {
+      window.addEventListener('keydown', handleEsc)
+      document.body.style.overflow = 'hidden'
+    }
+
+    return () => {
+      window.removeEventListener('keydown', handleEsc)
+      document.body.style.overflow = 'unset'
+    }
+  }, [isImageExpanded])
   const content = {
     missao: {
       title: 'MISSÃO',
@@ -127,14 +146,32 @@ export default function QuemSomosPage() {
 
             {/* Imagem da Timeline */}
             <motion.div
-              className="relative w-full overflow-hidden rounded-2xl shadow-2xl"
+              className="relative w-full overflow-hidden rounded-2xl shadow-2xl cursor-pointer group"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.8, delay: 0.2 }}
+              onClick={() => setIsImageExpanded(true)}
             >
               {/* Background decorativo */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#53C3BD]/5 to-transparent -z-10" />
+
+              {/* Overlay hover */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+
+              {/* Ícone de expandir */}
+              <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-3
+                            shadow-lg group-hover:bg-[#53C3BD] group-hover:text-white
+                            transition-all duration-300 z-10">
+                <Maximize2 className="w-5 h-5" />
+              </div>
+
+              {/* Texto indicativo */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-sm
+                            px-4 py-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100
+                            transition-opacity duration-300 z-10">
+                <p className="text-sm font-medium text-gray-700">Clique para expandir</p>
+              </div>
 
               {/* Imagem */}
               <Image
@@ -166,6 +203,55 @@ export default function QuemSomosPage() {
       </main>
 
       <Footer />
+
+      {/* Modal de Imagem Expandida */}
+      <AnimatePresence>
+        {isImageExpanded && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => setIsImageExpanded(false)}
+          >
+            {/* Botão de fechar */}
+            <button
+              className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm
+                       rounded-full p-3 text-white transition-colors duration-200 z-10"
+              onClick={() => setIsImageExpanded(false)}
+              aria-label="Fechar imagem expandida"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            {/* Texto de instrução */}
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-sm
+                          px-4 py-2 rounded-full text-white text-sm">
+              Clique em qualquer lugar para fechar
+            </div>
+
+            {/* Imagem expandida */}
+            <motion.div
+              className="relative max-w-7xl w-full max-h-[90vh] overflow-auto"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src="/img/time-line.jpg"
+                alt="Trajetória da GescorpGo - Linha do tempo (expandida)"
+                width={1400}
+                height={600}
+                className="w-full h-auto rounded-lg shadow-2xl"
+                priority
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
