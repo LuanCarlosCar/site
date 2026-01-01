@@ -11,6 +11,7 @@ import {
   Send,
   Clock,
   CheckCircle2,
+  Linkedin,
 } from "lucide-react";
 
 interface FormData {
@@ -91,6 +92,26 @@ export default function Contact() {
 
             {/* Informações de Contato */}
             <div className="space-y-6">
+              <motion.div
+                whileHover={{ x: 5 }}
+                className="flex items-start gap-4"
+              >
+                <div className="bg-white p-3 rounded-full shadow-md">
+                  <Linkedin className="w-6 h-6 text-[#53C3BD]" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-black mb-1">LinkedIn</h4>
+                  <a
+                    href="https://www.linkedin.com/company/gescorpgo/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-600 hover:text-[#53C3BD] transition-colors"
+                  >
+                    /company/gescorpgo
+                  </a>
+                </div>
+              </motion.div>
+
               <motion.div
                 whileHover={{ x: 5 }}
                 className="flex items-start gap-4"
