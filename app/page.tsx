@@ -6,6 +6,7 @@ import CostsAndSupplies from "@/src/components/CostsAndSupplies";
 import QualityControl from "@/src/components/QualityControl";
 import WorkSafety from "@/src/components/WorkSafety";
 import Environment from "@/src/components/Environment";
+import Stats from "@/src/components/Stats";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <QualityControl />
       <WorkSafety />
       <Environment />
+      <Stats />
     </>
   );
 }
