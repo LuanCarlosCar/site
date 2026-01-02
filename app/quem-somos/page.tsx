@@ -70,14 +70,14 @@ export default function QuemSomosPage() {
 
         {/* HERO SECTION */}
         <motion.section
-          className="relative bg-gradient-to-b from-[#B8E6E3] to-[#D4F1EF] py-12 lg:py-16"
+          className="relative bg-gradient-to-b from-[#B8E6E3] to-[#D4F1EF] py-8 lg:py-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <motion.h1
-              className="text-4xl lg:text-5xl xl:text-6xl font-bold text-center text-gray-900"
+              className="text-3xl lg:text-4xl xl:text-5xl font-bold text-center text-gray-900"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
