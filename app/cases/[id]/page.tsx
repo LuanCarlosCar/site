@@ -112,9 +112,9 @@ export default function CaseAbout({
               />
 
               {/* SIDEBAR - Veja outros Cases */}
-              <aside className="space-y-6">
+              <aside className="lg:sticky lg:top-6 lg:self-start">
                 <motion.h3
-                  className="text-2xl font-bold text-gray-900 mb-6"
+                  className="text-xl lg:text-2xl font-bold text-gray-900 mb-4"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
@@ -122,42 +122,51 @@ export default function CaseAbout({
                   Veja outros Cases
                 </motion.h3>
 
-                <div className="space-y-6">
+                {/* Container scrollable */}
+                <div className="space-y-4 max-h-[600px] lg:max-h-[calc(100vh-200px)] overflow-y-auto pr-2 pb-4
+                              scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent
+                              hover:scrollbar-thumb-gray-400">
                   {otherCases.map((otherCase, index) => (
                     <motion.div
                       key={otherCase.id}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
+                      className="max-w-[280px]"
                     >
                       <Link
                         href={`/cases/${otherCase.id}`}
-                        className="block bg-white rounded-xl shadow-md border border-gray-100
-                                 overflow-hidden hover:shadow-xl hover:border-[#53C3BD]/30
-                                 transition-all duration-300 group"
+                        className="block bg-white rounded-2xl overflow-hidden shadow-lg
+                                 hover:shadow-2xl transition-all duration-300 group"
                       >
                         {/* Thumbnail */}
-                        <div className="relative aspect-video bg-[#53C3BD] overflow-hidden">
+                        <div className="relative aspect-[16/10] bg-[#53C3BD] overflow-hidden">
                           <Image
                             src={otherCase.thumbnail}
                             alt={otherCase.company}
                             fill
-                            className="object-contain p-6 group-hover:scale-105 transition-transform duration-300"
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         </div>
 
                         {/* Conteúdo do Card */}
-                        <div className="p-5 space-y-3">
+                        <div className="p-4 lg:p-5 space-y-2">
                           {/* Título */}
-                          <h4 className="font-bold text-gray-900 line-clamp-2 leading-snug
+                          <h4 className="text-xs lg:text-sm font-bold text-gray-900 line-clamp-2 leading-snug
                                        group-hover:text-[#53C3BD] transition-colors duration-300">
                             {otherCase.title}
                           </h4>
 
+                          {/* Excerpt */}
+                          <p className="text-[10px] lg:text-xs text-gray-600 leading-relaxed line-clamp-3">
+                            {otherCase.excerpt}
+                          </p>
+
                           {/* Link "Leia mais" */}
-                          <div className="flex items-center gap-2 text-[#53C3BD] text-sm font-medium">
-                            <span>Leia mais</span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                          <div className="flex items-center gap-2 text-[#53C3BD] text-[10px] lg:text-xs font-semibold
+                                        group-hover:gap-3 transition-all">
+                            <span>LEIA MAIS</span>
+                            <ArrowRight className="w-3 h-3 lg:w-4 lg:h-4" />
                           </div>
                         </div>
                       </Link>
